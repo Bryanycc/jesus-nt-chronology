@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新約聖經耶穌生平與顯現時間軸：從永恆先存到最後顯聖</title>
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --surface-alt: #f3efe6;
+      --text: #1f2421;
+      --text-muted: #5c635e;
+      --border: #e2dcd0;
+      --accent: #7c2d12;
+      --accent-soft: #fef3c7;
+      --link: #1d4ed8;
+      --link-bg: #eff6ff;
+      --link-hover: #dbeafe;
+      --badge-bg: #ede9fe;
+      --badge-text: #5b21b6;
+      --shadow: 0 4px 18px rgba(31, 36, 33, 0.06);
+    }
+
+    body.dark {
+      --bg: #141619;
+      --surface: #1d2025;
+      --surface-alt: #252930;
+      --text: #e6e8eb;
+      --text-muted: #9ca3af;
+      --border: #323741;
+      --accent: #f59e0b;
+      --accent-soft: #3b2a14;
+      --link: #60a5fa;
+      --link-bg: #1e293b;
+      --link-hover: #283548;
+      --badge-bg: #2e1f47;
+      --badge-text: #c4b5fd;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", Georgia, serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .sans {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #431407 0%, #7c2d12 55%, #9a3412 100%);
+      color: #fffbeb;
+      padding: 2.5rem 1.5rem 2rem;
+      border-bottom: 4px solid #d97706;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+    }
+
+    header p.subtitle {
+      margin: 0;
+      font-size: 0.98rem;
+      color: #fde68a;
+      max-width: 850px;
+    }
+
+    /* Sticky Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 0.75rem 1.25rem;
+    }
+
+    .toolbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      justify-content: space-between;
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    input[type="search"], select {
+      padding: 0.42rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    input[type="search"] {
+      min-width: 220px;
+    }
+
+    input[type="search"]:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      padding: 0.42rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    body.dark .btn.active {
+      color: #141619;
+      font-weight: 700;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .pill {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    body.dark .pill.active {
+      color: #141619;
+      font-weight: 700;
+    }
+
+    /* Stage Quick Nav */
+    .stage-nav {
+      display: flex;
+      overflow-x: auto;
+      gap: 0.45rem;
+      padding-bottom: 0.2rem;
+      scrollbar-width: thin;
+    }
+
+    .stage-nav a {
+      white-space: nowrap;
+      text-decoration: none;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid transparent;
+    }
+
+    .stage-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1280px;
+      margin: 1.5rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      padding: 0.6rem 1rem;
+      background: var(--surface-alt);
+      border-radius: 8px;
+    }
+
+    /* Verse Hyperlinks */
+    a.verse-link {
+      display: inline-block;
+      color: var(--link);
+      background: var(--link-bg);
+      padding: 0.05rem 0.42rem;
+      margin: 0.1rem 0.05rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-family: "Noto Sans TC", system-ui, sans-serif;
+      font-size: 0.86em;
+      font-weight: 500;
+      border: 1px solid rgba(29, 78, 216, 0.18);
+      transition: background-color 0.15s, transform 0.1s;
+    }
+
+    a.verse-link:hover {
+      background: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    a.verse-link::after {
+      content: " ↗";
+      font-size: 0.75em;
+      opacity: 0.7;
+    }
+
+    /* Stage Sections */
+    .stage-section {
+      margin-bottom: 2.25rem;
+      scroll-margin-top: 155px;
+    }
+
+    .stage-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-header h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.35rem;
+      color: var(--accent);
+    }
+
+    .stage-header p {
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    /* Table View */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 860px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.78rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    thead th {
+      background: var(--surface-alt);
+      font-family: "Noto Sans TC", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text);
+      position: sticky;
+      top: 0;
+    }
+
+    tbody tr:hover {
+      background-color: rgba(180, 83, 9, 0.04);
+    }
+
+    .col-event {
+      width: 26%;
+      font-weight: 600;
+    }
+
+    .event-num {
+      display: inline-block;
+      min-width: 1.7rem;
+      padding: 0.05rem 0.35rem;
+      margin-right: 0.35rem;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: "Noto Sans TC", system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .empty-cell {
+      color: var(--text-muted);
+      opacity: 0.45;
+      text-align: center;
+    }
+
+    /* Timeline Card View */
+    .timeline-list {
+      display: none;
+      position: relative;
+      padding-left: 1.75rem;
+    }
+
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 0.55rem;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 3px;
+      background: var(--border);
+      border-radius: 2px;
+    }
+
+    .timeline-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      left: -1.52rem;
+      top: 1.25rem;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface);
+    }
+
+    .timeline-card-title {
+      font-weight: 700;
+      font-size: 1.03rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.55rem;
+    }
+
+    .timeline-source {
+      background: var(--surface-alt);
+      padding: 0.45rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    .timeline-source-label {
+      display: block;
+      font-family: "Noto Sans TC", system-ui, sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    body.view-timeline .table-wrap {
+      display: none;
+    }
+
+    body.view-timeline .timeline-list {
+      display: block;
+    }
+
+    /* Modal for Optional Preview */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      color: var(--text);
+      max-width: 640px;
+      width: 100%;
+      max-height: 82vh;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 1rem 1.25rem;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .modal-body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      font-size: 0.98rem;
+      line-height: 1.85;
+    }
+
+    .modal-foot {
+      padding: 0.85rem 1.25rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .verse-item {
+      margin-bottom: 0.65rem;
+    }
+
+    .verse-num {
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: 0.35rem;
+      font-family: "Noto Sans TC", system-ui, sans-serif;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    footer {
+      max-width: 1280px;
+      margin: 2rem auto;
+      padding: 1rem 1.25rem 3rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .card-box, .stage-header {
+        padding: 1rem 1.1rem;
+      }
+      input[type="search"] {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>新約聖經耶穌生平與顯現時間軸合參：從永恆先存到最後顯聖</h1>
+    <p class="subtitle sans">依時間軸事件為主軸（共 100 項事件／八大階段），整合四福音書、使徒行傳與保羅書信；點擊任意經節即可直接閱讀和合本聖經經文。</p>
+  </div>
+</header>
+
+<div class="toolbar sans">
+  <div class="toolbar-inner">
+    <div class="toolbar-row">
+      <div class="controls-group">
+        <input type="search" id="searchInput" placeholder="搜尋事件、地點、主題或經節（如：逾越節、太 5、保羅）..." />
+        <select id="providerSelect" title="選擇經文超連結開啟平台">
+          <option value="biblegateway">超連結平台：Bible Gateway（和合本 CUVMPT）</option>
+          <option value="fhl">超連結平台：信望愛站（FHL 和合本）</option>
+        </select>
+        <button class="btn" id="previewModeBtn" title="切換點擊經節時的開啟方式">點擊模式：直接開啟超連結</button>
+      </div>
+      <div class="controls-group">
+        <button class="btn active" id="viewTableBtn">合參對照表</button>
+        <button class="btn" id="viewTimelineBtn">時間軸卡片</button>
+        <button class="btn" id="themeBtn">深色模式</button>
+      </div>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="filter-pills" id="bookFilters">
+        <span style="font-size:0.8rem;color:var(--text-muted);">書卷篩選：</span>
+        <button class="pill active" data-book="all">全部 (100)</button>
+        <button class="pill" data-book="matt">馬太福音</button>
+        <button class="pill" data-book="mark">馬可福音</button>
+        <button class="pill" data-book="luke">路加福音</button>
+        <button class="pill" data-book="john">約翰福音</button>
+        <button class="pill" data-book="actsPaul">使徒行傳／保羅書信</button>
+      </div>
+    </div>
+
+    <nav class="stage-nav" aria-label="階段快速導覽">
+      <a href="#intro">導論與原則</a>
+      <a href="#stage-1">一、先存與童年 (1–15)</a>
+      <a href="#stage-2">二、初期猶太撒瑪利亞 (16–27)</a>
+      <a href="#stage-3">三、大加利利事工 (28–46)</a>
+      <a href="#stage-4">四、門徒訓練時期 (47–59)</a>
+      <a href="#stage-5">五、後期猶太比哩亞 (60–71)</a>
+      <a href="#stage-6">六、受難週逐日軸 (72–84)</a>
+      <a href="#stage-7">七、復活與升天 (85–95)</a>
+      <a href="#stage-8">八、升天後顯聖 (96–100)</a>
+      <a href="#controversies">考證爭論與結語</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+  <section id="intro" class="card-box stage-section">
+    <h2 style="margin-top:0;color:var(--accent);">編年合參導論與跨卷書整合原則</h2>
+    <p class="prose-linkify">將新約聖經中記載耶穌基督的經節依時間順序重新排列，可貫穿八個主要階段：從道成肉身與家譜身世啟始，經施洗約翰預備道路、初期猶太地與撒瑪利亞事工、大加利利傳道、加利利周邊門徒訓練、後期猶太地與比哩亞事工，進入受難週逐日事件、復活後四十日內的十次顯現與升天，最終延續至《使徒行傳》與保羅書信所見證的升天後顯現，並以保羅在耶路撒冷被囚期間蒙主顯現（徒 23:11）作為新約聖經按歷史時間發生的最後一次顯聖終點。在四福音合參的編排方法上，現代聖經學者（承襲 John A. Broadus 與 A. T. Robertson 的架構）多以《馬可福音》與《約翰福音》作為時間推進的主幹，因為《馬太福音》常採主題式彙編，而《路加福音》雖經仔細查考，部分段落亦按主題或地理區域整理材料。</p>
+    <p class="prose-linkify">在整合跨卷書經節時，《使徒行傳》與保羅書信發揮了截然不同的功能。保羅書信屬於針對教會處境寫成的「應時書信」（occasional letters），其成書年代雖普遍早於福音書，卻透過簡短引述或預設背景，印證了初代教會已熟知耶穌的大衛與亞伯拉罕血統、為女子所生且置身律法之下、無罪與溫柔品格、被賣當夜設立聖餐、受死於十字架、埋葬、第三天復活以及向使徒與眾人顯現的核心歷史脈絡。《使徒行傳》則接續升天後的歷史敘事，且須區分「敘事章節次序」與「實際發生時間」：例如保羅在 徒 22:17–21 自述耶路撒冷聖殿禱告時的異象，雖記載於書卷後半（被捕申訴時），依經歷脈絡屬於歸主後早期階段；徒 18:9 記於哥林多宣教期間；而 徒 23:11 耶路撒冷囚禁中的顯現，才是歷史時間軸中最晚近的一次顯聖。</p>
+    <p class="prose-linkify" style="margin-bottom:0;">判讀這份時間軸須正視四項主要的考證限制與學術爭議：第一，耶穌公開傳道的長度究為約一年（僅依對觀福音單次逾越節推論）抑或三年至三年半（依《約翰福音》三次逾越節及「這殿四十六年造成」推算，如主後 27 至 30 年或 29 至 33 年）；第二，潔淨聖殿是發生一次（由作者依神學架構挪移位置）抑或於事工開端與結尾各發生一次；第三，最後晚餐與受難日究竟落在猶太曆尼散月十四日抑或十五日（約翰與對觀福音的曆法協調問題）；第四，林前 15:5–8 的顯現名單未涵蓋所有顯現且缺乏嚴格先後時間標記，而部分《路加福音》中部經段（如 路 10:38–12:59）僅存經節分段索引而缺乏逐條事件標題，下文將於對應階段依據現存合參索引如實整合。</p>
+  </section>
+
+  <div class="stats-bar sans">
+    <span id="statsText">目前顯示：全部 100 項時間軸事件</span>
+    <span>提示：所有藍色標籤皆為可直接閱讀的經文超連結</span>
+  </div>
+
+  <div id="stagesContainer"></div>
+
+  <div id="noResults" class="no-results sans">
+    找不到符合篩選條件的事件，請嘗試調整搜尋關鍵字或書卷篩選條件。
+  </div>
+
+  <section id="controversies" class="card-box stage-section">
+    <h2 style="margin-top:0;color:var(--accent);">跨卷書時間軸整合與神學考證關鍵爭論</h2>
+    <p class="prose-linkify">將四福音書、使徒行傳與保羅書信整合於單一時間軸時，有三項史料與曆法爭議直接決定編年架構的判讀。</p>
+    <p class="prose-linkify">首先是公開傳道的總長度與兩次潔淨聖殿的關係。若僅讀對觀福音，耶穌看似僅在最後一個逾越節上耶路撒冷，使傳道期呈現約一年的壓縮輪廓；然而《約翰福音》清楚提及三個逾越節（分別對應 約 2:13 首次潔淨聖殿、約 6:4 五餅二魚前後，以及受難前最後逾越節），且 約 2:20 記載猶太人提及聖殿建造「四十六年」（以約瑟夫記載希律於主前 20/19 年動工推算，相當於主後 27/28 年），因此近代多數合參認定耶穌傳道生涯約為三年至三年半（多數定於主後 27 至 30 年或 29 至 33 年）。此三年多的時距亦使「兩次潔淨聖殿」在歷史上得以成立，說明事工開端與結尾相隔二至三年各發生過一次潔淨行動；不過仍有部分現代學者主張僅有一次事件，而由福音書作者依各自的神學架構調整其位置。</p>
+    <p class="prose-linkify">其次是受難週尼散月十四日與十五日的曆法歧異。對觀福音將週四晚間的最後晚餐呈現為逾越節筵席，然而 約 18:28 與 約 19:14 則顯示週五審訊當天猶太人尚未吃逾越節筵席，且稱週五為「預備逾越節的日子」。對此，學界提出多項調和方案：其一為區分加利利人（日出至日出，週四宰羊並當晚吃逾越節晚餐）與猶大人（日落至日落，週五下午宰羊）的不同計日法（Harold Hoehner 等支持此說），惟有學者批評目前並無外部史料能證實兩地確實採取不同計時方式；其二是將 約 18:28 的「吃逾越節」理解為整個七天除酵節期中的節慶平安祭（Chagigah），此說亦遭部分學者質疑；其三則是從對觀福音原文句法重新解讀，主張四卷福音書其實一致將最後晚餐置於尼散月十四日的早夜時分。</p>
+    <p class="prose-linkify" style="margin-bottom:0;">最後是保羅書信與《使徒行傳》對時間軸的互補印證。保羅書信雖非耶穌生平傳記，但透過「被賣的那一夜」、「在彼拉多面前」、「照聖經第三天復活」等散見教導中的簡短提及，反倒印證在福音書成書之前，初代教會對耶穌受難至復活顯現的時序脈絡已有共識。同時，《使徒行傳》承接升天後的時間線，將復活基督的主權從耶路撒冷與大馬色一路延展至哥林多，並於耶路撒冷監獄的最後顯現（徒 23:11）完成新約歷史記載中耶穌生平與顯聖的完整時間軸。</p>
+  </section>
+</main>
+
+<footer class="sans">
+  <div>本互動式合參網頁依新約歷史時間軸整理，經文預設以繁體中文和合本呈現。若切換為「站內快速預覽」模式時因遠端網站跨來源安全限制（CORS）無法直接內嵌載入，請點擊彈窗內的「開啟外部經文頁面」直接閱讀。</div>
+</footer>
+
+<!-- Preview Modal -->
+<div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head sans">
+      <h3 id="modalTitle">經文預覽</h3>
+      <button class="btn" id="closeModalBtn">關閉 ✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot sans">
+      <a class="btn active" id="modalOpenBg" href="#" target="_blank" rel="noopener noreferrer">在 Bible Gateway 開啟 (CUVMPT) ↗</a>
+      <a class="btn" id="modalOpenFhl" href="#" target="_blank" rel="noopener noreferrer">在信望愛站開啟 (和合本) ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const BOOKS = {
+    "太":   { bg: "Matthew",         fhl: "太",   name: "馬太福音" },
+    "可":   { bg: "Mark",            fhl: "可",   name: "馬可福音" },
+    "路":   { bg: "Luke",            fhl: "路",   name: "路加福音" },
+    "約":   { bg: "John",            fhl: "約",   name: "約翰福音" },
+    "徒":   { bg: "Acts",            fhl: "徒",   name: "使徒行傳" },
+    "羅":   { bg: "Romans",          fhl: "羅",   name: "羅馬書" },
+    "林前": { bg: "1 Corinthians",   fhl: "林前", name: "哥林多前書" },
+    "林後": { bg: "2 Corinthians",   fhl: "林後", name: "哥林多後書" },
+    "加":   { bg: "Galatians",       fhl: "加",   name: "加拉太書" },
+    "腓":   { bg: "Philippians",     fhl: "腓",   name: "腓立比書" },
+    "帖前": { bg: "1 Thessalonians", fhl: "帖前", name: "帖撒羅尼迦前書" },
+    "提前": { bg: "1 Timothy",       fhl: "提前", name: "提摩太前書" },
+    "提後": { bg: "2 Timothy",       fhl: "提後", name: "提摩太後書" }
+  };
+
+  const STAGES = [
+    {
+      id: "stage-1",
+      title: "第一階段：道成肉身、家譜身世與童年時期（約主前 7 年至主後 7 年）",
+      intro: "本階段追溯耶穌基督的神性先存、人間血統家譜與童年在拿撒勒的成長。《約翰福音》從太初之道切入，而保羅亦於書信中見證基督在肉身方面出於大衛與亞伯拉罕的後裔、由女子所生並生在律法之下。針對 腓 2:5–8（或 腓 2:5–10），主流神學傳統視之為基督降卑道成肉身與神性的見證，惟有學者（如 James Tabor）對保羅是否持有先存觀點提出異議。至於兩卷福音書的家譜差異，傳統合參多解釋為《馬太福音》呈現約瑟的王室法定繼承線，而《路加福音》則經馬利亞父親希里上溯大衛之子拿單至亞當，突顯耶穌作為全人類代表的真實血統。",
+      mode: "gospels",
+      items: [
+        { id: 1, title: "福音書查考與寫作目的", matt: "", mark: "", luke: "1:1–4", john: "", actsPaul: "" },
+        { id: 2, title: "太初之道與道成肉身（神性與降卑）", matt: "", mark: "", luke: "", john: "1:1–18", actsPaul: "羅 9:5，10:9、13；腓 2:5–8" },
+        { id: 3, title: "耶穌的家譜與血統身世（亞伯拉罕與大衛後裔）", matt: "1:1–17", mark: "", luke: "3:23b–38", john: "", actsPaul: "羅 1:3；加 3:16" },
+        { id: 4, title: "天使向撒迦利亞預告施洗約翰降生", matt: "", mark: "", luke: "1:5–25", john: "", actsPaul: "" },
+        { id: 5, title: "天使向馬利亞預告耶穌從聖靈懷孕", matt: "1:18", mark: "", luke: "1:26–38", john: "", actsPaul: "" },
+        { id: 6, title: "馬利亞探訪以利沙伯與尊主頌", matt: "", mark: "", luke: "1:39–56", john: "", actsPaul: "" },
+        { id: 7, title: "施洗約翰誕生與曠野成長", matt: "", mark: "", luke: "1:57–80", john: "", actsPaul: "" },
+        { id: 8, title: "天使向約瑟顯現並迎娶馬利亞", matt: "1:18–25", mark: "", luke: "", john: "", actsPaul: "" },
+        { id: 9, title: "耶穌降生於伯利恆（約主前 6 至 4 年）", matt: "", mark: "", luke: "2:1–7", john: "", actsPaul: "加 4:4（為女子所生，生在律法下）" },
+        { id: 10, title: "天使報喜、牧羊人朝拜與第八日行割禮", matt: "", mark: "", luke: "2:8–21", john: "", actsPaul: "" },
+        { id: 11, title: "滿四十日聖殿獻嬰與西面、亞拿稱頌", matt: "", mark: "", luke: "2:22–39a", john: "", actsPaul: "" },
+        { id: 12, title: "東方博士尋訪朝拜新王", matt: "2:1–12", mark: "", luke: "", john: "", actsPaul: "" },
+        { id: 13, title: "逃往埃及與伯利恆男嬰遭屠殺", matt: "2:13–18", mark: "", luke: "", john: "", actsPaul: "" },
+        { id: 14, title: "返抵拿撒勒定居與童年成長（兼及家族兄弟與品格見證）", matt: "2:19–23", mark: "", luke: "2:39b–40", john: "", actsPaul: "林前 9:5；加 1:19；林後 5:21，8:9，10:1" },
+        { id: 15, title: "十二歲上耶路撒冷聖殿與拿撒勒十八年隱居", matt: "", mark: "", luke: "2:41–52", john: "", actsPaul: "" }
+      ]
+    },
+    {
+      id: "stage-2",
+      title: "第二階段：宣道預備與初期猶太地及撒瑪利亞事工（約主後 25 至 27 年）",
+      intro: "約在主後 25 至 27 年間，施洗約翰於約旦河流域預備道路，年約三十歲的耶穌前來受洗並進入曠野受試探。受試探結束後，對觀福音直接跳接施洗約翰被囚後的加利利事工，唯有《約翰福音》填補了初期約一年在猶太地與撒瑪利亞的經歷，包括呼召首批門徒、迦拿首次神蹟、首次在逾越節潔淨聖殿、夜訪尼哥底母，以及在雅各井旁向撒瑪利亞人傳道。這段由《約翰福音》保存的初期事工，是確立耶穌公開傳道不止一年的關鍵時間框架。",
+      mode: "gospels",
+      items: [
+        { id: 16, title: "施洗約翰出來傳道為主預備道路", matt: "3:1–12", mark: "1:1–8", luke: "3:1–18", john: "1:6–8，15", actsPaul: "" },
+        { id: 17, title: "耶穌受洗（年約三十歲）", matt: "3:13–17", mark: "1:9–11", luke: "3:21–23a", john: "", actsPaul: "" },
+        { id: 18, title: "曠野禁食四十晝夜受魔鬼三次試探", matt: "4:1–11", mark: "1:12–13", luke: "4:1–13", john: "", actsPaul: "" },
+        { id: 19, title: "施洗約翰向公會使者與眾人見證彌賽亞", matt: "", mark: "", luke: "", john: "1:19–34", actsPaul: "" },
+        { id: 20, title: "耶穌在約旦河外呼召首批門徒", matt: "", mark: "", luke: "", john: "1:35–51", actsPaul: "" },
+        { id: 21, title: "迦拿婚宴變水為酒與初次暫居迦百農", matt: "", mark: "", luke: "", john: "2:1–12", actsPaul: "" },
+        { id: 22, title: "第一個逾越節與第一次潔淨聖殿（建殿四十六年）", matt: "", mark: "", luke: "", john: "2:13–25", actsPaul: "" },
+        { id: 23, title: "尼哥底母夜訪耶穌論重生", matt: "", mark: "", luke: "", john: "3:1–21", actsPaul: "" },
+        { id: 24, title: "耶穌與施洗約翰在猶太地平行施洗及約翰見證", matt: "", mark: "", luke: "", john: "3:22–36", actsPaul: "" },
+        { id: 25, title: "施洗約翰被希律下監與耶穌離猶太北返", matt: "4:12", mark: "1:14a", luke: "3:19–20，4:14", john: "4:1–4", actsPaul: "" },
+        { id: 26, title: "撒瑪利亞敘加雅各井旁與婦人及城中眾人談道", matt: "", mark: "", luke: "", john: "4:5–42", actsPaul: "" },
+        { id: 27, title: "抵達加利利並於迦拿遠距醫治大臣之子", matt: "", mark: "", luke: "", john: "4:43–54", actsPaul: "" }
+      ]
+    },
+    {
+      id: "stage-3",
+      title: "第三階段：大加利利事工與門徒呼召（約主後 27 至 29 年）",
+      intro: "施洗約翰下監後，耶穌將傳道中心移至加利利，並以迦百農為據點。在此時期，對觀福音的平行記載最為密集：耶穌呼召四位漁夫與稅吏馬太（利未）、揀選十二使徒、宣講《登山寶訓》（《路加福音》為平原對應講論），並藉天國比喻與多項神蹟（平靜風浪、趕鬼入豬群、醫治血漏婦人並使睚魯女兒與寡婦之子復活）展現權柄。期間《約翰福音》第 5 章記載耶穌曾上耶路撒冷過節並於安息日醫治病了三十八年的人，述說祂與父神的關係，呼應加利利時期與法利賽人持續升溫的安息日衝突。保羅書信中關於祝福逼迫者、不可離婚以及傳道人當得供應的教導，亦與此時期的基督教訓直接平行。",
+      mode: "gospels",
+      items: [
+        { id: 28, title: "開始加利利傳道並首次於拿撒勒遭拒", matt: "4:12–17", mark: "1:14–15", luke: "4:14–30", john: "4:43–45", actsPaul: "" },
+        { id: 29, title: "呼召四漁夫門徒與革尼撒勒湖打魚神蹟", matt: "4:18–22", mark: "1:16–20", luke: "5:1–11", john: "", actsPaul: "" },
+        { id: 30, title: "迦百農會堂趕鬼、醫治彼得岳母與巡迴加利利", matt: "4:23–25，8:14–17", mark: "1:21–39", luke: "4:31–44", john: "", actsPaul: "林前 9:5（提及彼得有妻）" },
+        { id: 31, title: "潔淨長大痲瘋者與在迦百農醫治癱子", matt: "8:1–4，9:1–8", mark: "1:40–2:12", luke: "5:12–26", john: "", actsPaul: "" },
+        { id: 32, title: "呼召利未（馬太）、與稅吏同席及禁食之問", matt: "9:9–17", mark: "2:13–22", luke: "5:27–39", john: "", actsPaul: "" },
+        { id: 33, title: "節期上耶路撒冷醫治病了三十八年者與論父子關係", matt: "", mark: "", luke: "", john: "5:1–47", actsPaul: "" },
+        { id: 34, title: "安息日掐麥穗、醫治枯手人與許多人跟隨", matt: "12:1–21", mark: "2:23–3:12", luke: "6:1–11", john: "", actsPaul: "" },
+        { id: 35, title: "選擇並設立十二使徒", matt: "10:1–4", mark: "3:13–19", luke: "6:12–16", john: "", actsPaul: "林前 15:5、7（提及十二使徒及彼得）；加 2:9（彼得、約翰）" },
+        { id: 36, title: "登山寶訓（八福、律法、愛仇敵、雙根基）", matt: "5:1–7:29", mark: "", luke: "6:17–49", john: "", actsPaul: "羅 12:14（對應 太 5:44）；林前 7:10–11（對應 太 5:32）" },
+        { id: 37, title: "醫治百夫長僕人與使寡婦之子復活", matt: "8:5–13", mark: "", luke: "7:1–17", john: "", actsPaul: "" },
+        { id: 38, title: "堅固獄中施洗約翰與責備不悔改諸城", matt: "11:1–30", mark: "", luke: "7:18–35（參 10:12–15，21–22）", john: "", actsPaul: "" },
+        { id: 39, title: "有罪女人香膏抹腳與婦女支持宣道", matt: "", mark: "", luke: "7:36–8:3", john: "", actsPaul: "" },
+        { id: 40, title: "靠鬼王趕鬼之謗、約拿神蹟與誰是耶穌家人", matt: "12:22–50", mark: "3:20–35", luke: "8:19–21（參 11:14–32）", john: "", actsPaul: "" },
+        { id: 41, title: "加利利海邊天國系列比喻（撒種、稗子、芥菜種等）", matt: "13:1–52", mark: "4:1–34", luke: "8:4–18（參 13:18–19）", john: "", actsPaul: "" },
+        { id: 42, title: "渡海平靜風浪與格拉森趕鬼入豬群", matt: "8:23–34", mark: "4:35–5:20", luke: "8:22–39", john: "", actsPaul: "" },
+        { id: 43, title: "醫治血漏女人、使睚魯女兒復活與治癒二瞎子", matt: "9:18–34", mark: "5:21–43", luke: "8:40–56", john: "", actsPaul: "" },
+        { id: 44, title: "最後一次在拿撒勒傳道遭厭棄", matt: "13:53–58", mark: "6:1–6a", luke: "", john: "", actsPaul: "" },
+        { id: 45, title: "差遣十二使徒出外傳道與受苦預備", matt: "9:35–10:42，11:1", mark: "6:6b–13", luke: "9:1–6", john: "", actsPaul: "林前 9:14（傳福音者靠福音養生，對應 太 10:10 等）" },
+        { id: 46, title: "希律殺死施洗約翰並聞耶穌之名", matt: "14:1–12", mark: "6:14–29", luke: "9:7–9", john: "", actsPaul: "" }
+      ]
+    },
+    {
+      id: "stage-4",
+      title: "第四階段：加利利周邊訓練十二門徒時期（約主後 29 年逾越節至住棚節）",
+      intro: "由主後 29 年春季逾越節前後（約 6:4）至同年秋季住棚節為止，耶穌轉往加利利外圍區域，重心放在專注訓練十二使徒。雖然有研經討論曾指出個別希臘文抄本（#472 與 MSS 1634）對 約 6:4 存在異文爭議，主流聖經文本仍以此處的逾越節作為事工分水嶺。在五餅二魚神蹟與「生命的糧」講論後，對觀福音與約翰福音共同見證了關鍵轉折：彼得認信耶穌為基督，隨即迎來耶穌首度與二度明確預言自己將受害，以及登山變像的榮耀印證。隨後耶穌赴耶路撒冷過住棚節，引發聖殿教導、赦免行淫被拿的婦人、醫治生來瞎眼者與自稱好牧人的講論。",
+      mode: "gospels",
+      items: [
+        { id: 47, title: "近逾越節五餅二魚餵飽五千人", matt: "14:13–21", mark: "6:30–44", luke: "9:10–17", john: "6:1–15", actsPaul: "" },
+        { id: 48, title: "在海面上行走與革尼撒勒摸衣得醫治", matt: "14:22–36", mark: "6:45–56", luke: "", john: "6:16–21", actsPaul: "" },
+        { id: 49, title: "講論生命的糧與門徒回應", matt: "", mark: "", luke: "", john: "6:22–71", actsPaul: "" },
+        { id: 50, title: "論心裡的污穢（食物潔淨條例）", matt: "15:1–20", mark: "7:1–23", luke: "", john: "", actsPaul: "羅 14:14（除去飲食潔淨禁忌）" },
+        { id: 51, title: "醫治迦南婦人的女兒與七餅數魚餵飽四千人", matt: "15:21–39", mark: "7:24–8:10", luke: "", john: "", actsPaul: "" },
+        { id: 52, title: "拒顯神蹟、警醒防備錯誤教導與伯賽大治盲", matt: "16:1–12", mark: "8:11–26", luke: "", john: "", actsPaul: "" },
+        { id: 53, title: "彼得認信耶穌是基督與首次預言受難", matt: "16:13–28", mark: "8:27–9:1", luke: "9:18–27", john: "", actsPaul: "" },
+        { id: 54, title: "登山改變形像、論以利亞與山下治癲癇男孩", matt: "17:1–21", mark: "9:2–29", luke: "9:28–43", john: "", actsPaul: "" },
+        { id: 55, title: "再次預言自己將受害與從魚口得銀錢繳稅", matt: "17:22–27", mark: "9:30–32", luke: "9:44–45", john: "", actsPaul: "" },
+        { id: 56, title: "論誰為大、勿絆倒小子、迷羊與債主欠債者比喻", matt: "18:1–35", mark: "9:33–50", luke: "9:46–50", john: "", actsPaul: "羅 14:13（不絆倒弟兄，對應 可 9:42、太 18:7）" },
+        { id: 57, title: "定意上行：憐恤不接待的撒瑪利亞人與跟隨代價", matt: "8:18–22", mark: "", luke: "9:51–62", john: "", actsPaul: "" },
+        { id: 58, title: "住棚節上耶路撒冷：殿中施教、捉拿未遂與赦行淫婦人", matt: "", mark: "", luke: "", john: "7:1–8:11", actsPaul: "" },
+        { id: 59, title: "世界的光、真自由、治生來瞎眼者與好牧人比喻", matt: "", mark: "", luke: "", john: "8:12–10:21", actsPaul: "" }
+      ]
+    },
+    {
+      id: "stage-5",
+      title: "第五階段：後期猶太地與比哩亞事工（約主後 29 年住棚節至主後 30 年最終上京前）",
+      intro: "本階段橫跨主後 29 年住棚節與修殿節（約 10:22）直至主後 30 年最後上京前約半年期間。地理與敘事線主要依賴《路加福音》（路 10:1–19:27）與《約翰福音》（約 10:22–11:57）的交替記載，至 太 19:1 與 可 10:1 方重新與約旦河外（比哩亞）的行程會合。約翰福音第 11 章記載伯大尼的死而復活事件與公會隨後的危機討論（約 11:1–54，參 約 11:48），推升了上京受難前的衝突張力，隨後耶穌經耶利哥抵達伯大尼迎接逾越節。針對《路加福音》路 10:38–12:59 及第 15 至 19 章部分細節，受限於現存詳細事件標題表不盡完整，下表依據經卷分段索引及已明確標註事件之合參資料如實整合。",
+      mode: "gospels",
+      items: [
+        { id: 60, title: "差遣七十（或七十二）門徒傳道並報告結果", matt: "11:20–27（平行責諸城與感謝）", mark: "", luke: "10:1–24", john: "", actsPaul: "林前 9:14；提前 5:18（工人得工價，對應 路 10:7）" },
+        { id: 61, title: "律法師試探與好撒瑪利亞人比喻", matt: "", mark: "", luke: "10:25–37", john: "", actsPaul: "" },
+        { id: 62, title: "猶太地各處教訓、不結果無花果樹與安息日治殘疾婦人", matt: "12:22–45（平行趕鬼與神蹟之辯）", mark: "", luke: "10:38–13:21（含 13:1–9 與 13:10–21）", john: "", actsPaul: "" },
+        { id: 63, title: "修殿節於聖殿辯論後退往約旦河外", matt: "", mark: "", luke: "", john: "10:22–42", actsPaul: "" },
+        { id: 64, title: "往耶路撒冷沿途教訓與為耶路撒冷歎息", matt: "23:37–39（平行哀歎）", mark: "", luke: "13:22–35", john: "", actsPaul: "" },
+        { id: 65, title: "比哩亞赴宴比喻、作門徒的代價與浪子等比喻", matt: "", mark: "", luke: "14:1–15:32（含 14:1–24，26–33；15:8–32）", john: "", actsPaul: "" },
+        { id: 66, title: "不義管家等比喻與警戒教導", matt: "", mark: "", luke: "16:1–17:10", john: "", actsPaul: "林前 7:10–11（對應 路 16:18 論離婚）" },
+        { id: 67, title: "最後行程教訓與兩個禱告比喻（寡婦、法利賽人與稅吏）", matt: "", mark: "", luke: "17:11–18:14", john: "", actsPaul: "" },
+        { id: 68, title: "伯大尼死而復活事件與公會危機商議", matt: "", mark: "", luke: "", john: "11:1–54", actsPaul: "" },
+        { id: 69, title: "約旦河外治病、論休妻、祝福小孩與少年的官", matt: "19:1–30", mark: "10:1–31", luke: "18:15–30", john: "", actsPaul: "林前 7:10–11（主命令不可離婚，對應 可 10:11–12）" },
+        { id: 70, title: "門徒爭論誰為大、耶利哥治瞎子與往耶路撒冷途中教訓", matt: "20:17–34", mark: "10:32–52", luke: "18:31–19:27", john: "", actsPaul: "" },
+        { id: 71, title: "逾越節前抵伯大尼與女人用香膏澆耶穌（注：太、可將膏主記於受難週後半段）", matt: "26:6–13", mark: "14:3–9", luke: "", john: "11:55–12:11", actsPaul: "" }
+      ]
+    },
+    {
+      id: "stage-6",
+      title: "第六階段：受難週逐日時間軸（棕枝主日至安息日）",
+      intro: "受難週期間，四福音書進入按日與按時辰的高度同步記載。週日至週三集中於騎驢進京、潔淨聖殿、殿中權柄辯論、橄欖山末世論以及猶大的秘密賣主。按猶太曆法，一日自日落起算，因此週四傍晚的最後晚餐與夜間客西馬尼園被捕，在猶太曆上已邁入週五的夜間部分。其中希臘人求見耶穌（約 12:20–50）於不同合參中有列於週一者，亦有列於主日或週二者。保羅書信在此階段提供極早期的核心歷史見證，包含 林前 11:23–26 逐字呼應最後晚餐之祝謝、提前 6:13 提及彼拉多面前的見證，以及多卷書信反覆申明的十字架受死與埋葬。",
+      mode: "gospels",
+      items: [
+        { id: 72, title: "主日（棕枝主日）：騎驢進耶路撒冷、為城哀哭後宿伯大尼", matt: "21:1–11，14–17", mark: "11:1–11", luke: "19:28–44", john: "12:12–19", actsPaul: "" },
+        { id: 73, title: "週一：咒詛無花果樹與第二次潔淨聖殿（希臘人求見）", matt: "21:12–13，18–19a", mark: "11:12–19", luke: "19:45–48", john: "12:20–50", actsPaul: "" },
+        { id: 74, title: "週二：無花果樹枯乾、權柄辯論、宣告禍哉與橄欖山末世論", matt: "21:19b–25:46", mark: "11:20–13:37", luke: "20:1–21:36", john: "（部分合參列 12:20–38）", actsPaul: "羅 13:7（納稅給該撒）；帖前 5:2（如賊來到）；帖前 4:15–17" },
+        { id: 75, title: "週三：伯大尼靜居、公會合謀與猶大協議賣主", matt: "26:1–5，14–16", mark: "14:1–2，10–11", luke: "21:37–38，22:1–6", john: "", actsPaul: "" },
+        { id: 76, title: "週四：預備逾越節、洗門徒腳與設立聖餐（主的晚餐）", matt: "26:17–29", mark: "14:12–25", luke: "22:7–38", john: "13:1–38", actsPaul: "林前 11:23–26（被賣那夜設立聖餐）" },
+        { id: 77, title: "週四夜：樓房臨別講論與禱告", matt: "", mark: "", luke: "", john: "14:1–17:26", actsPaul: "" },
+        { id: 78, title: "週四深夜：往橄欖山與客西馬尼園三次禱告", matt: "26:30–46", mark: "14:26–42", luke: "22:39–46", john: "18:1", actsPaul: "" },
+        { id: 79, title: "週五凌晨：猶大領人捉拿耶穌", matt: "26:47–56", mark: "14:43–52", luke: "22:47–53", john: "18:2–12", actsPaul: "" },
+        { id: 80, title: "週五凌晨至黎明：公會三階段審訊（亞那、該亞法夜審、清晨定罪）、彼得三次不認主、猶大自縊", matt: "26:57–27:10", mark: "14:53–15:1a", luke: "22:54–71", john: "18:12–27", actsPaul: "徒 1:16–18（追述猶大結局）" },
+        { id: 81, title: "週五上午：羅馬三階段審訊（彼拉多、希律、彼拉多判刑）", matt: "27:2，11–26", mark: "15:1b–15", luke: "23:1–25", john: "18:28–19:16", actsPaul: "提前 6:13（彼拉多前見證）；帖前 2:14–15" },
+        { id: 82, title: "週五上午九時至下午三時：受戲弄、釘十字架、十架七言（路 23:34，43；約 19:26–27；太 27:46；約 19:28，30；路 23:46）與斷氣", matt: "27:27–56", mark: "15:16–41", luke: "23:26–49", john: "19:16–37", actsPaul: "羅 4:25，5:8，15:3；林前 1:17–18，23，15:3；林後 5:21；加 3:1，13，5:11；腓 2:8" },
+        { id: 83, title: "週五傍晚：安葬於財主的新墳墓", matt: "27:57–61", mark: "15:42–47", luke: "23:50–56", john: "19:38–42", actsPaul: "林前 15:4a（而且埋葬了）" },
+        { id: 84, title: "週六（安息日）：墳墓封石與羅馬兵丁把守", matt: "27:62–66", mark: "16:1", luke: "23:56", john: "19:40", actsPaul: "" }
+      ]
+    },
+    {
+      id: "stage-7",
+      title: "第七階段：復活、四十日顯現與升天（主日後至第四十日）",
+      intro: "從復活主日清晨至第四十日升天，四福音書、使徒行傳與保羅書信共同記錄了十次主要的復活顯現，其中五次發生於復活節當日，其餘五次分散於隨後的三十九天內。必須留意的是，林前 15:5–8 所列的復活見證名單並不包含向婦女的顯現，且未對每項次序標註嚴格的時間連接詞；但保羅單獨保留了四福音所未載的「顯給五百多弟兄看」（有解經者將其與加利利山上的大使命聚會相連）以及「顯給雅各看」這兩次重要顯現。",
+      mode: "gospels",
+      items: [
+        { id: 85, title: "主日清晨復活、天使報信與彼得約翰奔赴空墳", matt: "28:1–8", mark: "16:1–8", luke: "24:1–12", john: "20:1–10", actsPaul: "羅 1:4；林前 15:4b（第三天復活）；提後 2:8–9" },
+        { id: 86, title: "顯現一：墳墓旁向抹大拉的馬利亞顯現", matt: "", mark: "16:9–11", luke: "", john: "20:11–18", actsPaul: "" },
+        { id: 87, title: "顯現二：向報信途中的其餘婦女顯現（兵丁受賄）", matt: "28:8–15", mark: "", luke: "", john: "", actsPaul: "" },
+        { id: 88, title: "顯現三：主日日間單獨向西門彼得（磯法）顯現", matt: "", mark: "", luke: "24:34", john: "", actsPaul: "林前 15:5a（顯給磯法看）" },
+        { id: 89, title: "顯現四：主日下午向往以馬忤斯路上的二門徒顯現", matt: "", mark: "16:12–13", luke: "24:13–35", john: "", actsPaul: "" },
+        { id: 90, title: "顯現五：主日晚上向門閉的十使徒顯現（多馬缺席）", matt: "", mark: "", luke: "24:36–43", john: "20:19–25", actsPaul: "林前 15:5b（顯給十二使徒看）" },
+        { id: 91, title: "顯現六：八日後向多馬與其餘門徒顯現以除疑", matt: "", mark: "16:14", luke: "", john: "20:26–29", actsPaul: "" },
+        { id: 92, title: "顯現七：加利利海邊向七門徒顯現並堅固彼得", matt: "", mark: "", luke: "", john: "21:1–25", actsPaul: "" },
+        { id: 93, title: "顯現八：加利利山上頒布大使命（或同次顯給五百多弟兄）", matt: "28:16–20", mark: "16:15–18", luke: "", john: "", actsPaul: "林前 15:6（一時顯給五百多弟兄看）" },
+        { id: 94, title: "顯現九：單獨向主的兄弟雅各顯現", matt: "", mark: "", luke: "", john: "", actsPaul: "林前 15:7a（以後顯給雅各看）" },
+        { id: 95, title: "顯現十與升天：四十日後於耶路撒冷最後囑咐、升天與坐神右邊", matt: "", mark: "16:19–20", luke: "24:44–53", john: "", actsPaul: "徒 1:1–11；林前 15:7b；羅 8:34（坐在神右邊）" }
+      ]
+    },
+    {
+      id: "stage-8",
+      title: "第八階段：升天後至最後一次顯聖（使徒行傳與保羅書信時間軸）",
+      intro: "耶穌升天之後，仍多次在歷史關鍵時刻向門徒顯現。若按「實際歷史發生順序」而非書卷編排位置梳理，首先發生於司提反殉道之際，其次為大馬色路上向掃羅（保羅）顯現（保羅於 林前 15:8 將之視為復活顯現系列中「末了」向他顯現的一次）以及向亞拿尼亞的顯現；部分研經討論亦將保羅在亞拉伯三年期間領受啟示與其在聖殿禱告的異象（於 徒 22:17–21 被捕申訴時追述）置於宣教旅程之前。隨後推進至第二次宣教旅程在哥林多的夜間顯現（徒 18:9），最終以保羅被囚於耶路撒冷監禁期間主親自向他顯現（徒 23:11）作為新約聖經按歷史發生的最後一次顯聖。",
+      mode: "post",
+      items: [
+        { id: 96, title: "向殉道中的司提反顯現", gospels: "", acts: "7:36–60（第七章司提反殉道段）", paul: "", note: "耶路撒冷教會見證期尾聲，首次升天後顯現" },
+        { id: 97, title: "大馬色路上向掃羅顯現並向亞拿尼亞顯現", gospels: "", acts: "9:1–9，9:17（及 徒 9:1–31 亞拿尼亞段；徒 22 章、徒 26 章自述）", paul: "林前 15:8（末了也顯給我看）", note: "掃羅歸主呼召；研經文獻亦列出主於亞拉伯三年教導保羅" },
+        { id: 98, title: "保羅在耶路撒冷聖殿禱告時蒙主顯現", gospels: "", acts: "22:17–21", paul: "", note: "發生時間屬於較早期經歷，於 徒 22 章被捕後追述" },
+        { id: 99, title: "第二次宣教旅程哥林多期間向保羅顯現", gospels: "", acts: "18:9", paul: "", note: "宣教旅程中路加記載的另一次顯現" },
+        { id: 100, title: "保羅在耶路撒冷被囚期間蒙主顯現（最後一次顯聖）", gospels: "", acts: "23:11", paul: "", note: "新約聖經歷史時間軸所記最後一次顯現" }
+      ]
+    }
+  ];
+
+  // State
+  let state = {
+    search: "",
+    bookFilter: "all",
+    provider: "biblegateway",
+    previewMode: false,
+    view: "table"
+  };
+
+  // Helper: clean verse string for URLs
+  function normalizeRefForUrl(rawRef) {
+    return rawRef
+      .replace(/章/g, "")
+      .replace(/[a-c]/g, "")
+      .replace(/–/g, "-")
+      .replace(/[、，]/g, ",")
+      .replace(/\s+/g, "");
+  }
+
+  function buildBgUrl(bookKey, rawRef) {
+    const info = BOOKS[bookKey];
+    const ref = normalizeRefForUrl(rawRef);
+    const query = `${info.bg} ${ref}`;
+    return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(query)}&version=CUVMPT`;
+  }
+
+  function buildFhlUrl(bookKey, rawRef) {
+    const info = BOOKS[bookKey];
+    const ref = normalizeRefForUrl(rawRef);
+    const base = `https://bible.fhl.net/new/read.php?VERSION1=unv&TABFLAG=1&chineses=${encodeURIComponent(info.fhl)}`;
+    if (!ref.includes(":")) {
+      return `${base}&chap=${ref}`;
+    }
+    const crossMatch = ref.match(/^(\d+):(\d+)-(\d+):(\d+)$/);
+    if (crossMatch) {
+      return `${base}&chap=${crossMatch[1]}&sec=${crossMatch[2]}&chap2=${crossMatch[3]}&sec2=${crossMatch[4]}`;
+    }
+    const singleChapMatch = ref.match(/^(\d+):(.+)$/);
+    if (singleChapMatch) {
+      return `${base}&chap=${singleChapMatch[1]}&sec=${singleChapMatch[2]}`;
+    }
+    return base;
+  }
+
+  function buildFhlApiUrl(bookKey, rawRef) {
+    const info = BOOKS[bookKey];
+    const ref = normalizeRefForUrl(rawRef);
+    const base = `https://bible.fhl.net/json/qb.php?chineses=${encodeURIComponent(info.fhl)}&version=unv`;
+    if (!ref.includes(":")) {
+      return `${base}&chap=${ref}`;
+    }
+    if (ref.match(/^\d+:\d+-\d+:\d+$/)) {
+      return null;
+    }
+    const m = ref.match(/^(\d+):(.+)$/);
+    if (m) {
+      return `${base}&chap=${m[1]}&sec=${m[2]}`;
+    }
+    return null;
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function linkifyText(text, defaultBook) {
+    if (!text) return "";
+    const regex = /(林前|林後|帖前|提前|提後|太|可|路|約|徒|羅|加|腓)?\s*(\d+:\d+[a-c]?(?:[–\-]\d+:\d+[a-c]?|[–\-]\d+[a-c]?|(?:[、，,]\d+[a-c]?(?:[–\-]\d+[a-c]?)?))*|\d+\s*章)/g;
+    let activeBook = defaultBook || null;
+    let lastIndex = 0;
+    let out = "";
+    let match;
+
+    while ((match = regex.exec(text)) !== null) {
+      const fullMatch = match[0];
+      const prefix = match[1];
+      const refPart = match[2];
+
+      const preceding = text.slice(lastIndex, match.index);
+      out += escapeHtml(preceding);
+
+      if (prefix) {
+        activeBook = prefix;
+      }
+
+      const bookKey = prefix || activeBook;
+      if (bookKey && BOOKS[bookKey]) {
+        const bgUrl = buildBgUrl(bookKey, refPart);
+        const fhlUrl = buildFhlUrl(bookKey, refPart);
+        const targetUrl = state.provider === "fhl" ? fhlUrl : bgUrl;
+        const label = `${BOOKS[bookKey].name} ${refPart}`;
+        out += `<a class="verse-link" href="${targetUrl}" target="_blank" rel="noopener noreferrer" data-book="${bookKey}" data-ref="${escapeHtml(refPart)}" data-bg="${bgUrl}" data-fhl="${fhlUrl}" title="點擊閱讀 ${escapeHtml(label)}">${escapeHtml(fullMatch)}</a>`;
+      } else {
+        out += escapeHtml(fullMatch);
+      }
+
+      lastIndex = regex.lastIndex;
+    }
+
+    out += escapeHtml(text.slice(lastIndex));
+    return out;
+  }
+
+  function itemMatchesBook(item, stageMode, bookFilter) {
+    if (bookFilter === "all") return true;
+    if (stageMode === "gospels") {
+      if (bookFilter === "matt") return !!item.matt;
+      if (bookFilter === "mark") return !!item.mark;
+      if (bookFilter === "luke") return !!item.luke;
+      if (bookFilter === "john") return !!item.john;
+      if (bookFilter === "actsPaul") return !!item.actsPaul;
+    } else {
+      if (bookFilter === "actsPaul") return !!(item.acts || item.paul);
+      return false;
+    }
+    return true;
+  }
+
+  function itemMatchesSearch(item, stageMode, query) {
+    if (!query) return true;
+    const q = query.toLowerCase();
+    const haystack = stageMode === "gospels"
+      ? `${item.id} ${item.title} ${item.matt} ${item.mark} ${item.luke} ${item.john} ${item.actsPaul}`
+      : `${item.id} ${item.title} ${item.gospels} ${item.acts} ${item.paul} ${item.note}`;
+    return haystack.toLowerCase().includes(q);
+  }
+
+  function render() {
+    const container = document.getElementById("stagesContainer");
+    const noResults = document.getElementById("noResults");
+    container.innerHTML = "";
+
+    let totalVisible = 0;
+
+    STAGES.forEach(stage => {
+      const filtered = stage.items.filter(item =>
+        itemMatchesBook(item, stage.mode, state.bookFilter) &&
+        itemMatchesSearch(item, stage.mode, state.search)
+      );
+
+      if (filtered.length === 0) return;
+      totalVisible += filtered.length;
+
+      const section = document.createElement("section");
+      section.id = stage.id;
+      section.className = "stage-section";
+
+      const header = document.createElement("div");
+      header.className = "stage-header";
+      header.innerHTML = `<h2>${escapeHtml(stage.title)}</h2><p>${linkifyText(stage.intro, null)}</p>`;
+      section.appendChild(header);
+
+      const tableWrap = document.createElement("div");
+      tableWrap.className = "table-wrap";
+      const table = document.createElement("table");
+
+      if (stage.mode === "gospels") {
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th class="col-event">順序與時間軸事件</th>
+              <th>馬太福音</th>
+              <th>馬可福音</th>
+              <th>路加福音</th>
+              <th>約翰福音</th>
+              <th>使徒行傳／保羅書信</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map(item => `
+              <tr>
+                <td class="col-event"><span class="event-num">${item.id}</span>${linkifyText(item.title, null)}</td>
+                <td>${item.matt ? linkifyText(item.matt, "太") : '<div class="empty-cell">—</div>'}</td>
+                <td>${item.mark ? linkifyText(item.mark, "可") : '<div class="empty-cell">—</div>'}</td>
+                <td>${item.luke ? linkifyText(item.luke, "路") : '<div class="empty-cell">—</div>'}</td>
+                <td>${item.john ? linkifyText(item.john, "約") : '<div class="empty-cell">—</div>'}</td>
+                <td>${item.actsPaul ? linkifyText(item.actsPaul, null) : '<div class="empty-cell">—</div>'}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        `;
+      } else {
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th class="col-event">順序與歷史發生事件</th>
+              <th>福音書關聯</th>
+              <th>使徒行傳</th>
+              <th>保羅書信</th>
+              <th>時間軸定位與附註</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map(item => `
+              <tr>
+                <td class="col-event"><span class="event-num">${item.id}</span>${linkifyText(item.title, null)}</td>
+                <td>${item.gospels ? linkifyText(item.gospels, null) : '<div class="empty-cell">—</div>'}</td>
+                <td>${item.acts ? linkifyText(item.acts, "徒") : '<div class="empty-cell">—</div>'}</td>
+                <td>${item.paul ? linkifyText(item.paul, null) : '<div class="empty-cell">—</div>'}</td>
+                <td>${linkifyText(item.note, null)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        `;
+      }
+
+      tableWrap.appendChild(table);
+      section.appendChild(tableWrap);
+
+      const timeline = document.createElement("div");
+      timeline.className = "timeline-list";
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "timeline-card";
+        let gridHtml = "";
+
+        if (stage.mode === "gospels") {
+          const sources = [
+            { label: "馬太福音", html: item.matt ? linkifyText(item.matt, "太") : "" },
+            { label: "馬可福音", html: item.mark ? linkifyText(item.mark, "可") : "" },
+            { label: "路加福音", html: item.luke ? linkifyText(item.luke, "路") : "" },
+            { label: "約翰福音", html: item.john ? linkifyText(item.john, "約") : "" },
+            { label: "使徒行傳／保羅書信", html: item.actsPaul ? linkifyText(item.actsPaul, null) : "" }
+          ].filter(s => s.html);
+          gridHtml = sources.map(s => `<div class="timeline-source"><span class="timeline-source-label">${s.label}</span>${s.html}</div>`).join("");
+        } else {
+          const sources = [
+            { label: "使徒行傳", html: item.acts ? linkifyText(item.acts, "徒") : "" },
+            { label: "保羅書信", html: item.paul ? linkifyText(item.paul, null) : "" },
+            { label: "時間軸定位與附註", html: item.note ? linkifyText(item.note, null) : "" }
+          ].filter(s => s.html);
+          gridHtml = sources.map(s => `<div class="timeline-source"><span class="timeline-source-label">${s.label}</span>${s.html}</div>`).join("");
+        }
+
+        card.innerHTML = `
+          <div class="timeline-card-title"><span class="event-num">${item.id}</span>${linkifyText(item.title, null)}</div>
+          <div class="timeline-grid">${gridHtml}</div>
+        `;
+        timeline.appendChild(card);
+      });
+
+      section.appendChild(timeline);
+      container.appendChild(section);
+    });
+
+    noResults.style.display = totalVisible === 0 ? "block" : "none";
+    document.getElementById("statsText").textContent = `目前顯示：${totalVisible} / 100 項時間軸事件`;
+  }
+
+  function linkifyStaticProse() {
+    document.querySelectorAll(".prose-linkify").forEach(el => {
+      if (!el.dataset.raw) {
+        el.dataset.raw = el.textContent;
+      }
+      el.innerHTML = linkifyText(el.dataset.raw, null);
+    });
+  }
+
+  const modal = document.getElementById("previewModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalBody = document.getElementById("modalBody");
+  const modalOpenBg = document.getElementById("modalOpenBg");
+  const modalOpenFhl = document.getElementById("modalOpenFhl");
+
+  async function openVersePreview(linkEl) {
+    const bookKey = linkEl.dataset.book;
+    const rawRef = linkEl.dataset.ref;
+    const bgUrl = linkEl.dataset.bg;
+    const fhlUrl = linkEl.dataset.fhl;
+
+    modalTitle.textContent = `${BOOKS[bookKey].name} ${rawRef}（和合本）`;
+    modalOpenBg.href = bgUrl;
+    modalOpenFhl.href = fhlUrl;
+    modalBody.innerHTML = `<p style="color:var(--text-muted);">正在嘗試載入經文內容...</p>`;
+    modal.classList.add("open");
+
+    const apiUrl = buildFhlApiUrl(bookKey, rawRef);
+    if (!apiUrl) {
+      modalBody.innerHTML = `<p>此處為跨章節經文範圍（<strong>${escapeHtml(BOOKS[bookKey].name)} ${escapeHtml(rawRef)}</strong>），請點擊下方按鈕直接開啟完整聖經頁面閱讀。</p>`;
+      return;
+    }
+
+    try {
+      const resp = await fetch(apiUrl);
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      const data = await resp.json();
+      if (!data.record || data.record.length === 0) throw new Error("無經文資料");
+      modalBody.innerHTML = data.record.map(r => `
+        <div class="verse-item">
+          <span class="verse-num">${r.chap}:${r.sec}</span>${escapeHtml(r.bible_text || "")}
+        </div>
+      `).join("");
+    } catch (err) {
+      modalBody.innerHTML = `
+        <p>瀏覽器安全性原則（CORS）或跨網域限制暫時無法於本頁內嵌載入遠端經文。</p>
+        <p style="color:var(--text-muted);font-size:0.9rem;">請直接點擊下方按鈕開啟 <strong>Bible Gateway</strong> 或 <strong>信望愛聖經網站</strong> 閱讀完整和合本經文。</p>
+      `;
+    }
+  }
+
+  document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", e => {
+    if (e.target === modal) modal.classList.remove("open");
+  });
+
+  document.addEventListener("click", e => {
+    const link = e.target.closest("a.verse-link");
+    if (!link) return;
+    if (state.previewMode) {
+      e.preventDefault();
+      openVersePreview(link);
+    }
+  });
+
+  document.getElementById("searchInput").addEventListener("input", e => {
+    state.search = e.target.value.trim();
+    render();
+  });
+
+  document.getElementById("providerSelect").addEventListener("change", e => {
+    state.provider = e.target.value;
+    linkifyStaticProse();
+    render();
+  });
+
+  document.getElementById("previewModeBtn").addEventListener("click", e => {
+    state.previewMode = !state.previewMode;
+    e.currentTarget.classList.toggle("active", state.previewMode);
+    e.currentTarget.textContent = state.previewMode ? "點擊模式：嘗試站內預覽" : "點擊模式：直接開啟超連結";
+  });
+
+  document.getElementById("viewTableBtn").addEventListener("click", () => {
+    state.view = "table";
+    document.body.classList.remove("view-timeline");
+    document.getElementById("viewTableBtn").classList.add("active");
+    document.getElementById("viewTimelineBtn").classList.remove("active");
+  });
+
+  document.getElementById("viewTimelineBtn").addEventListener("click", () => {
+    state.view = "timeline";
+    document.body.classList.add("view-timeline");
+    document.getElementById("viewTimelineBtn").classList.add("active");
+    document.getElementById("viewTableBtn").classList.remove("active");
+  });
+
+  document.getElementById("themeBtn").addEventListener("click", e => {
+    document.body.classList.toggle("dark");
+    const isDark = document.body.classList.contains("dark");
+    e.currentTarget.textContent = isDark ? "淺色模式" : "深色模式";
+  });
+
+  document.getElementById("bookFilters").addEventListener("click", e => {
+    const pill = e.target.closest(".pill");
+    if (!pill) return;
+    document.querySelectorAll("#bookFilters .pill").forEach(p => p.classList.remove("active"));
+    pill.classList.add("active");
+    state.bookFilter = pill.dataset.book;
+    render();
+  });
+
+  linkifyStaticProse();
+  render();
+</script>
+</body>
+</html>
